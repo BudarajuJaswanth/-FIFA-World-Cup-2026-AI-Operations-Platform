@@ -1,0 +1,25 @@
+.transport-page { display: flex; flex-direction: column; gap: var(--space-5); }
+.transport-controls { display: flex; gap: var(--space-4); }
+.transport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.transit-list { display: flex; flex-direction: column; gap: var(--space-3); }
+.transit-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-md); }
+.transit-icon { font-size: 1.3rem; }
+.transit-info { display: flex; flex-direction: column; }
+.transit-name { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.transit-detail { font-size: var(--font-size-xs); color: var(--text-muted); }
+.rideshare-info { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-primary); }
+.rideshare-info h4 { font-size: var(--font-size-sm); margin-bottom: var(--space-2); }
+.rideshare-info p { font-size: var(--font-size-sm); color: var(--text-secondary); }
+.parking-summary { text-align: center; margin-bottom: var(--space-4); }
+.parking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); }
+.parking-lot { padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-lg); }
+.lot-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.lot-name { font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); }
+.lot-bar { height: 6px; background: var(--bg-hover); border-radius: var(--radius-full); overflow: hidden; margin-bottom: var(--space-2); }
+.lot-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width var(--transition-slow); }
+.lot-available .lot-bar-fill { background: var(--color-success); }
+.lot-filling .lot-bar-fill { background: var(--color-warning); }
+.lot-full .lot-bar-fill { background: var(--color-danger); }
+.lot-stats { display: flex; justify-content: space-between; font-size: var(--font-size-xs); color: var(--text-muted); }
+.empty-text { color: var(--text-muted); font-size: var(--font-size-sm); text-align: center; padding: var(--space-4); }
+@media (max-width: 768px) { .transport-grid { grid-template-columns: 1fr; } }

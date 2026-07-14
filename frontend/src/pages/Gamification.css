@@ -1,0 +1,316 @@
+/* ═══════════════════════════════════════════════════════
+   FIFA 2026 Companion — Gamification Passport Styles
+   ═══════════════════════════════════════════════════════ */
+
+.gamification-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: relative;
+}
+
+/* ── Confetti & Goal Celebration Overlay ────────────── */
+.confetti-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+.celebration-text {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--fifa-gold);
+  text-shadow: 0 0 20px var(--fifa-gold);
+  z-index: 1001;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.confetti-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.confetti-particles span {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 15px;
+  opacity: 0.8;
+  border-radius: 2px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── Passport Header Profile ────────────────────────── */
+.passport-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+.passport-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.passport-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-tertiary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  border: 2px solid var(--fifa-gold);
+  box-shadow: 0 0 10px hsla(43, 96%, 56%, 0.3);
+}
+.passport-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 280px;
+}
+.xp-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  max-width: 320px;
+}
+.xp-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+.xp-bar-outer {
+  height: 10px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+}
+.xp-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--fifa-green), var(--fifa-green-light));
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+.passport-rank-badge {
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+.passport-rank-badge strong {
+  display: block;
+  font-size: var(--font-size-lg);
+  color: var(--fifa-gold);
+}
+
+/* ── Gamification Grid Layout ──────────────────────── */
+.gamification-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+.gamification-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Daily Trivia Box ──────────────────────────────── */
+.trivia-question-box {
+  background: var(--bg-tertiary);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-primary);
+}
+.trivia-question-box strong {
+  font-size: var(--font-size-sm);
+  display: block;
+  margin-bottom: var(--space-4);
+}
+.trivia-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.trivia-btn {
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+.trivia-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-secondary);
+}
+.trivia-btn.correct {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.trivia-btn.incorrect {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+.trivia-btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ── Prediction League Match Cards ────────────────── */
+.predictions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.prediction-match {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.predict-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+.predict-header span:last-child {
+  color: var(--fifa-gold);
+}
+.predict-teams {
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-3);
+}
+.predict-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.choice-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-2) 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.choice-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.choice-btn.selected {
+  background: linear-gradient(135deg, var(--fifa-blue), var(--fifa-blue-light));
+  color: white;
+  border-color: transparent;
+}
+
+/* ── Checkpoints Rows ─────────────────────────────── */
+.checkpoints-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.checkpoint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-primary);
+  transition: all var(--transition-base);
+}
+.checkpoint-row.scanned {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.03);
+}
+.chk-status {
+  margin-right: var(--space-2);
+}
+.chk-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ── Badges Grid ──────────────────────────────────── */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.badge-item {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.badge-logo-icon {
+  font-size: 2rem;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+.badge-item strong {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  display: block;
+}
+.badge-item span {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.badge-item.locked {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+@media (max-width: 1024px) {
+  .gamification-grid {
+    grid-template-columns: 1fr;
+  }
+}

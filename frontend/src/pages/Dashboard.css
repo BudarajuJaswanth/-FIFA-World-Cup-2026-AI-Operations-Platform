@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════════════
+   FIFA 2026 Companion — Dashboard Styles
+   ═══════════════════════════════════════════════════════ */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.chart-card {
+  min-height: 380px;
+}
+
+.chart-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-wrapper {
+  width: 100%;
+}
+
+/* ── Welcome Banner ────────────────────────────────── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--fifa-green), var(--fifa-navy));
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+.welcome-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  display: inline-block;
+  margin-bottom: var(--space-2);
+}
+.welcome-banner h2 {
+  font-size: var(--font-size-2xl);
+  color: white;
+  margin-bottom: var(--space-1);
+}
+.welcome-banner p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ── Interactive Grid ──────────────────────────────── */
+.fan-dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+}
+
+.fan-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.fan-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Live Match Score Card ─────────────────────────── */
+.live-match-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  position: relative;
+}
+.live-pulse-badge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-danger);
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  margin: var(--space-4) 0;
+}
+.team-vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.team-flag {
+  font-size: 2.5rem;
+}
+.team-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-1);
+}
+.match-score {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, var(--fifa-gold), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.match-ticker {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ── Flippable 3D Ticket Card ──────────────────────── */
+.ticket-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 280px;
+}
+.ticket-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.ticket-wrapper:hover .ticket-card-inner {
+  transform: rotateY(180deg);
+}
+.ticket-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-lg);
+}
+.ticket-face-front {
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-elevated));
+  color: white;
+}
+.ticket-face-front::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 24px;
+  background: var(--bg-primary);
+  border-radius: 0 12px 12px 0;
+  border: 1px solid var(--border-primary);
+  border-left: none;
+}
+.ticket-face-front::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 24px;
+  background: var(--bg-primary);
+  border-radius: 12px 0 0 12px;
+  border: 1px solid var(--border-primary);
+  border-right: none;
+}
+.ticket-header-logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ticket-dashed-line {
+  border-top: 2px dashed var(--border-primary);
+  margin: var(--space-2) 0;
+}
+.ticket-seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  text-align: center;
+  background: var(--bg-tertiary);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+.ticket-seat-val {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--fifa-gold);
+}
+.ticket-seat-lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+.ticket-face-back {
+  background: var(--bg-elevated);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.ticket-qr-container {
+  background: white;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: inline-block;
+}
+.ticket-qr-img {
+  width: 120px;
+  height: 120px;
+  display: block;
+}
+
+/* ── Journey Timeline Itinerary ────────────────────── */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  padding-left: var(--space-5);
+  margin-top: var(--space-2);
+}
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  left: 5px;
+  bottom: var(--space-2);
+  width: 2px;
+  background: var(--border-primary);
+}
+.timeline-item {
+  display: flex;
+  gap: var(--space-4);
+  position: relative;
+}
+.timeline-node {
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-secondary);
+  border: 3px solid var(--fifa-green-accent);
+  border-radius: 50%;
+  z-index: 2;
+}
+.timeline-item.active .timeline-node {
+  background: var(--fifa-green-accent);
+  box-shadow: 0 0 8px var(--fifa-green-accent);
+}
+.timeline-item.completed .timeline-node {
+  border-color: var(--fifa-blue);
+  background: var(--fifa-blue);
+}
+.timeline-time {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--fifa-blue);
+  min-width: 45px;
+}
+.timeline-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* ── Queue status columns ──────────────────────────── */
+.queue-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.queue-status-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  text-align: center;
+}
+.queue-status-card strong {
+  display: block;
+  font-size: var(--font-size-lg);
+  color: var(--fifa-green-accent);
+  margin-top: var(--space-1);
+}
+.queue-status-card.warning strong {
+  color: var(--color-warning);
+}
+
+/* ── Achivements Panel ─────────────────────────────── */
+.achievements-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.achievement-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(255, 255, 255, 0.02);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+.achievement-badge-icon {
+  font-size: 1.5rem;
+}
+.achievement-info {
+  display: flex;
+  flex-direction: column;
+}
+.achievement-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+.achievement-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ── Utility Spacing & Badges ──────────────────────── */
+.mb-2 { margin-bottom: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+
+@media (max-width: 1024px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+  .fan-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,146 @@
+.header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  backdrop-filter: blur(12px);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+}
+
+.header-logo-icon {
+  animation: spin 8s linear infinite;
+  animation-play-state: paused;
+}
+.header-logo-icon:hover {
+  animation-play-state: running;
+}
+
+.header-status-indicator {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ── XP Level Badge ───────────────────────────────── */
+.header-xp-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: linear-gradient(135deg, hsla(43, 96%, 56%, 0.15), hsla(174, 62%, 47%, 0.15));
+  border: 1px solid hsla(43, 96%, 56%, 0.25);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--fifa-gold);
+}
+.xp-star {
+  filter: drop-shadow(0 0 2px var(--fifa-gold));
+  animation: pulse 1.5s infinite;
+}
+
+/* ── Role Switcher Toggle ────────────────────────── */
+.role-switch-container {
+  display: flex;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  padding: 2px;
+  position: relative;
+}
+.role-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.role-switch-btn.active {
+  background: var(--fifa-green-accent);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-theme-btn {
+  font-size: 1.1rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+/* ── User & Logout Profile ───────────────────────── */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-primary);
+}
+
+.header-avatar {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.header-user-name {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: var(--color-danger);
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+.btn-logout:hover {
+  text-decoration: underline;
+}
+

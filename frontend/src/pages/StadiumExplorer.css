@@ -1,0 +1,242 @@
+/* ═══════════════════════════════════════════════════════
+   FIFA 2026 Companion — Stadium Explorer Styles
+   ═══════════════════════════════════════════════════════ */
+
+.stadium-page {
+  height: calc(100vh - var(--header-height) - var(--space-12));
+}
+
+.stadium-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.stadium-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+}
+
+.stadium-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-family: var(--font-family);
+  text-align: left;
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+.stadium-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-secondary);
+}
+.stadium-item.active {
+  border-color: var(--fifa-green-accent);
+  background: linear-gradient(135deg, hsla(142, 72%, 29%, 0.1), transparent);
+}
+
+.stadium-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stadium-item-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stadium-item-city {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+.stadium-item-cap {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--fifa-teal);
+  flex-shrink: 0;
+}
+
+.stadium-map-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+
+.stadium-map {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-primary);
+  overflow: hidden;
+}
+
+/* ── Seating Blueprint Card ────────────────────────── */
+.blueprint-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.blueprint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.map-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-2);
+}
+
+.control-pill-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+.control-pill-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.control-pill-btn.active {
+  background: linear-gradient(135deg, var(--fifa-green), var(--fifa-green-light));
+  color: white;
+  border-color: transparent;
+}
+
+/* SVG Seating Layout styles */
+.svg-layout-viewport {
+  width: 100%;
+  max-height: 250px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-primary);
+}
+
+.stadium-sector-arc {
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.stadium-sector-arc:hover {
+  filter: brightness(1.2);
+  stroke: #fff;
+  stroke-width: 1;
+}
+.stadium-sector-arc.selected {
+  stroke: var(--fifa-gold);
+  stroke-width: 2;
+  filter: brightness(1.2) drop-shadow(0 0 4px var(--fifa-gold));
+}
+
+.glowing-route-path {
+  stroke-dasharray: 6 4;
+  animation: routeMove 1.5s linear infinite;
+}
+@keyframes routeMove {
+  to { stroke-dashoffset: -20; }
+}
+
+.pulsing-target-pin {
+  animation: pulse 1s infinite alternate;
+}
+
+/* ── Stadium Details Sidebar ──────────────────────── */
+.stadium-detail {
+  overflow-y: auto;
+}
+.stadium-detail h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-1);
+}
+.stadium-detail-city {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-3);
+}
+.stadium-detail-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-4);
+}
+.detail-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.detail-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+.detail-stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+.detail-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+.detail-section {
+  margin-top: var(--space-4);
+}
+.detail-section h4 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 1200px) {
+  .stadium-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}

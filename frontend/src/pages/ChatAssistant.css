@@ -1,0 +1,365 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: calc(100vh - var(--header-height) - var(--space-12));
+}
+
+.assistant-selector {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+}
+.assistant-selector::-webkit-scrollbar { display: none; }
+
+.assistant-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.assistant-chip:hover {
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+.assistant-chip.active {
+  background: linear-gradient(135deg, hsla(348, 83%, 47%, 0.15), hsla(174, 62%, 47%, 0.1));
+  border-color: var(--fifa-crimson);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-primary);
+}
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.chat-header-icon { font-size: 1.5rem; }
+.chat-header-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+.chat-header-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-4);
+  gap: var(--space-3);
+  color: var(--text-secondary);
+}
+.chat-empty-icon { font-size: 3rem; }
+.chat-empty h3 {
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+}
+.chat-empty p {
+  max-width: 400px;
+  font-size: var(--font-size-sm);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+.suggestion-chip {
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.suggestion-chip:hover {
+  border-color: var(--fifa-teal);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.chat-message {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 85%;
+}
+.chat-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.message-content { display: flex; flex-direction: column; gap: var(--space-1); }
+.message-bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  word-wrap: break-word;
+}
+.chat-message.assistant .message-bubble {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+.chat-message.user .message-bubble {
+  background: linear-gradient(135deg, var(--fifa-crimson), var(--fifa-crimson-light));
+  color: white;
+}
+.message-time {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  padding: 0 var(--space-2);
+}
+.chat-message.user .message-time { text-align: right; }
+
+.message-bubble code {
+  background: var(--bg-hover);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+.message-bubble strong { font-weight: var(--font-weight-semibold); }
+.message-bubble .checklist { padding: 2px 0; }
+.message-bubble .list-item { padding: 1px 0; }
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-4) var(--space-5) !important;
+}
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+.chat-input-area {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-primary);
+}
+.chat-input {
+  flex: 1;
+  border-radius: var(--radius-xl);
+}
+.chat-send {
+  border-radius: var(--radius-xl);
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  padding: 0;
+}
+
+/* ── Rich Card Styles ──────────────────────────────── */
+.rich-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-top: var(--space-2);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Step-by-Step Route Card ─────────────────────── */
+.location-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.route-step {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.step-number {
+  width: 24px;
+  height: 24px;
+  background: var(--fifa-blue);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.step-info {
+  display: flex;
+  flex-direction: column;
+}
+.step-title {
+  font-weight: var(--font-weight-bold);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+.step-detail {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ── Emergency Card ───────────────────────────────── */
+.emergency-card {
+  border: 2px solid var(--color-danger);
+  background: hsla(0, 72%, 51%, 0.08);
+  animation: borderFlash 1.5s infinite;
+}
+@keyframes borderFlash {
+  0%, 100% { border-color: var(--color-danger); box-shadow: 0 0 4px var(--color-danger); }
+  50% { border-color: transparent; box-shadow: none; }
+}
+.emergency-header {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.btn-sos {
+  width: 100%;
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  margin-top: var(--space-3);
+  transition: all var(--transition-fast);
+  box-shadow: 0 0 10px hsla(0, 72%, 51%, 0.4);
+}
+.btn-sos:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 18px hsla(0, 72%, 51%, 0.6);
+}
+
+/* ── Translation Card ────────────────────────────── */
+.translation-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lang-row {
+  background: var(--bg-tertiary);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+.lang-lbl {
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--fifa-blue);
+  display: block;
+}
+.lang-val {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+.audio-visualizer {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  margin-top: var(--space-2);
+  justify-content: center;
+}
+.audio-bar {
+  width: 3px;
+  height: 100%;
+  background: var(--fifa-teal);
+  border-radius: 2px;
+  animation: audioWave 1.2s ease-in-out infinite alternate;
+}
+@keyframes audioWave {
+  0% { transform: scaleY(0.1); }
+  100% { transform: scaleY(1.0); }
+}
+.audio-bar:nth-child(2) { animation-delay: 0.1s; height: 70%; }
+.audio-bar:nth-child(3) { animation-delay: 0.2s; height: 100%; }
+.audio-bar:nth-child(4) { animation-delay: 0.3s; height: 50%; }
+.audio-bar:nth-child(5) { animation-delay: 0.4s; height: 80%; }
+.audio-bar:nth-child(6) { animation-delay: 0.5s; height: 30%; }
+
+/* ── Micro Map Card ───────────────────────────────── */
+.micro-map-canvas {
+  width: 100%;
+  height: 120px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-2);
+  border: 1px dashed var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
