@@ -2,7 +2,7 @@
 Pydantic schemas for User and Authentication DTOs.
 """
 
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import Optional, Any
 from datetime import datetime
 
@@ -32,8 +32,7 @@ class UserResponse(BaseModel):
     preferences: Optional[Any] = None
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class TokenResponse(BaseModel):

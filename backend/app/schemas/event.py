@@ -2,7 +2,7 @@
 Pydantic schemas for Event data transfer objects.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
 
@@ -30,8 +30,7 @@ class EventResponse(EventBase):
     attendance: Optional[int] = None
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class EventListResponse(BaseModel):
@@ -46,5 +45,4 @@ class EventListResponse(BaseModel):
     score_home: Optional[int] = None
     score_away: Optional[int] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

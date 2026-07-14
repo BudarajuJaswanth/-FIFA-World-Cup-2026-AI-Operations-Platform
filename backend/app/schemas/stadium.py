@@ -2,7 +2,7 @@
 Pydantic schemas for Stadium data transfer objects.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List, Any
 
 
@@ -61,8 +61,7 @@ class StadiumResponse(StadiumBase):
     parking: Optional[List[Any]] = None
     transit: Optional[List[Any]] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class StadiumListResponse(BaseModel):
@@ -75,5 +74,4 @@ class StadiumListResponse(BaseModel):
     capacity: int
     image_url: Optional[str] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

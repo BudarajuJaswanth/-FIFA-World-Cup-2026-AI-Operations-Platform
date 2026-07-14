@@ -2,7 +2,7 @@
 Pydantic schemas for Incident DTOs.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
 
@@ -43,5 +43,4 @@ class IncidentResponse(BaseModel):
     updated_at: datetime
     resolved_at: Optional[datetime] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
