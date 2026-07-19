@@ -74,6 +74,6 @@ async def get_parking_status(db: AsyncSession, stadium_id: int) -> Optional[dict
         "stadium_id": stadium.id,
         "stadium_name": stadium.name,
         "lots": lots_status,
-        "total_capacity": sum(l["capacity"] for l in lots_status),
-        "total_available": sum(l["available"] for l in lots_status),
+        "total_capacity": sum(lot["capacity"] for lot in lots_status),
+        "total_available": sum(lot["available"] for lot in lots_status),
     }

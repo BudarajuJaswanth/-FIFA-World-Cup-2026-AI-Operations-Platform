@@ -30,6 +30,21 @@ vi.mock('../contexts/AuthContext', () => ({
   AuthProvider: ({ children }) => <div>{children}</div>,
 }));
 
+const mockUseStadium = {
+  stadiums: [
+    { id: 1, name: 'MetLife Stadium', city: 'New York', country: 'United States' },
+    { id: 2, name: 'SoFi Stadium', city: 'Los Angeles', country: 'United States' }
+  ],
+  selectedStadiumId: 1,
+  selectedStadium: { id: 1, name: 'MetLife Stadium', city: 'New York', country: 'United States' },
+  setSelectedStadiumId: vi.fn(),
+  loading: false,
+};
+vi.mock('../contexts/StadiumContext', () => ({
+  useStadium: () => mockUseStadium,
+  StadiumProvider: ({ children }) => <div>{children}</div>,
+}));
+
 describe('Header Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();

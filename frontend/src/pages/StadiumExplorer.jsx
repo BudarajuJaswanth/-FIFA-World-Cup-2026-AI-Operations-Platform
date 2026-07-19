@@ -1,11 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { api } from '../services/api';
+import { useStadium } from '../contexts/StadiumContext';
 import './StadiumExplorer.css';
 
 export default function StadiumExplorer() {
-  const [stadiums, setStadiums] = useState([]);
-  const [selected, setSelected] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { stadiums, selectedStadiumId, selectedStadium, setSelectedStadiumId, loading } = useStadium();
+  const selected = selectedStadium;
 
   // Overlay filter toggles
   const [activeFilters, setActiveFilters] = useState({
@@ -27,18 +26,6 @@ export default function StadiumExplorer() {
   const mapRef = useRef(null);
   const mapInstance = useRef(null);
   const markersRef = useRef([]);
-
-  // Fetch host cities/venues
-  useEffect(() => {
-    api.get('/stadiums').then(data => {
-      setStadiums(data);
-      setLoading(false);
-      // Auto select first stadium for rich visual state
-      if (data.length > 0) {
-        api.get(`/stadiums/${data[0].id}`).then(setSelected);
-      }
-    }).catch(() => setLoading(false));
-  }, []);
 
   // Leaflet Map Initialization
   useEffect(() => {
@@ -69,7 +56,7 @@ export default function StadiumExplorer() {
           </div>
         `);
       marker.on('click', () => {
-        api.get(`/stadiums/${stadium.id}`).then(setSelected);
+        setSelectedStadiumId(stadium.id);
       });
       markersRef.current.push(marker);
     });
@@ -82,13 +69,19 @@ export default function StadiumExplorer() {
     };
   }, [stadiums]);
 
-  const selectStadium = (stadium) => {
-    api.get(`/stadiums/${stadium.id}`).then(setSelected);
-    setShowNavPath(false);
-    setSelectedSector(null);
-    if (mapInstance.current) {
+  // Fly to selected stadium on selectedStadiumId change
+  useEffect(() => {
+    if (!selectedStadiumId || stadiums.length === 0 || !mapInstance.current) return;
+    const stadium = stadiums.find(s => s.id === selectedStadiumId);
+    if (stadium) {
       mapInstance.current.flyTo([stadium.latitude, stadium.longitude], 12, { duration: 1.5 });
     }
+  }, [selectedStadiumId, stadiums]);
+
+  const selectStadium = (stadium) => {
+    setSelectedStadiumId(stadium.id);
+    setShowNavPath(false);
+    setSelectedSector(null);
   };
 
   const toggleFilter = (key) => {

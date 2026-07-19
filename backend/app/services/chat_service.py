@@ -24,13 +24,13 @@ logger = logging.getLogger(__name__)
 # Map assistant types to prompt generators
 PROMPT_MAP = {
     "navigation": lambda ctx: navigation_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
-    "crowd": lambda ctx: crowd_prompt(ctx.get("stadium_name", "")),
-    "transport": lambda ctx: transport_prompt(ctx.get("stadium_name", "")),
-    "accessibility": lambda ctx: accessibility_prompt(ctx.get("stadium_name", "")),
-    "sustainability": lambda ctx: sustainability_prompt(ctx.get("stadium_name", "")),
-    "emergency": lambda ctx: emergency_prompt(ctx.get("stadium_name", "")),
+    "crowd": lambda ctx: crowd_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
+    "transport": lambda ctx: transport_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
+    "accessibility": lambda ctx: accessibility_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
+    "sustainability": lambda ctx: sustainability_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
+    "emergency": lambda ctx: emergency_prompt(ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
     "multilingual": lambda ctx: multilingual_prompt(),
-    "volunteer": lambda ctx: volunteer_prompt(ctx.get("volunteer_name", "")),
+    "volunteer": lambda ctx: volunteer_prompt(ctx.get("volunteer_name", ""), ctx.get("stadium_name", ""), ctx.get("stadium_data", "")),
 }
 
 

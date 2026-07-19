@@ -1,27 +1,23 @@
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { useStadium } from '../contexts/StadiumContext';
 import './TransportHub.css';
 
 export default function TransportHub() {
-  const [stadiums, setStadiums] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
+  const { stadiums, selectedStadiumId, setSelectedStadiumId } = useStadium();
   const [routes, setRoutes] = useState(null);
   const [parking, setParking] = useState(null);
 
   useEffect(() => {
-    api.get('/stadiums').then(data => { setStadiums(data); if (data.length) setSelectedId(data[0].id); });
-  }, []);
-
-  useEffect(() => {
-    if (!selectedId) return;
-    api.get(`/transportation/routes/${selectedId}`).then(setRoutes);
-    api.get(`/transportation/parking/${selectedId}`).then(setParking);
-  }, [selectedId]);
+    if (!selectedStadiumId) return;
+    api.get(`/transportation/routes/${selectedStadiumId}`).then(setRoutes);
+    api.get(`/transportation/parking/${selectedStadiumId}`).then(setParking);
+  }, [selectedStadiumId]);
 
   return (
     <div className="transport-page animate-fade-in">
       <div className="transport-controls">
-        <select className="input" value={selectedId || ''} onChange={e => setSelectedId(Number(e.target.value))} aria-label="Select stadium" style={{maxWidth:300}}>
+        <select className="input" value={selectedStadiumId || ''} onChange={e => setSelectedStadiumId(Number(e.target.value))} aria-label="Select stadium" style={{maxWidth:300}}>
           {stadiums.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </div>

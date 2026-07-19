@@ -144,3 +144,23 @@
   text-decoration: underline;
 }
 
+/* ── Stadium Selector ────────────────────────────── */
+.stadium-select {
+  border: 1px solid var(--border-primary);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: var(--space-1.5) var(--space-3);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.stadium-select:hover, .stadium-select:focus {
+  border-color: var(--fifa-teal);
+}
+
+

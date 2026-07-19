@@ -5,8 +5,6 @@ Tests for API endpoints (stadiums, events, notifications, incidents, analytics, 
 import pytest
 from app.models.stadium import Stadium
 from app.models.event import Event
-from app.models.notification import Notification
-from app.models.incident import Incident
 from datetime import datetime, timezone
 
 

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { StadiumProvider } from './contexts/StadiumContext';
 import MainLayout from './components/MainLayout';
 import Dashboard from './pages/Dashboard';
 import ChatAssistant from './pages/ChatAssistant';
@@ -18,21 +19,23 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <NotificationProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route element={<MainLayout />}>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/chat" element={<ChatAssistant />} />
-                <Route path="/stadiums" element={<StadiumExplorer />} />
-                <Route path="/crowd" element={<CrowdMonitor />} />
-                <Route path="/transport" element={<TransportHub />} />
-                <Route path="/volunteers" element={<VolunteerWorkspace />} />
-                <Route path="/incidents" element={<IncidentCenter />} />
-                <Route path="/analytics" element={<Analytics />} />
-                <Route path="/gamification" element={<Gamification />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
+          <StadiumProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route element={<MainLayout />}>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/chat" element={<ChatAssistant />} />
+                  <Route path="/stadiums" element={<StadiumExplorer />} />
+                  <Route path="/crowd" element={<CrowdMonitor />} />
+                  <Route path="/transport" element={<TransportHub />} />
+                  <Route path="/volunteers" element={<VolunteerWorkspace />} />
+                  <Route path="/incidents" element={<IncidentCenter />} />
+                  <Route path="/analytics" element={<Analytics />} />
+                  <Route path="/gamification" element={<Gamification />} />
+                </Route>
+              </Routes>
+            </BrowserRouter>
+          </StadiumProvider>
         </NotificationProvider>
       </AuthProvider>
     </ThemeProvider>

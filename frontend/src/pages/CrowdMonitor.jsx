@@ -1,37 +1,33 @@
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { useStadium } from '../contexts/StadiumContext';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import './CrowdMonitor.css';
 
 export default function CrowdMonitor() {
-  const [stadiums, setStadiums] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
+  const { stadiums, selectedStadiumId, setSelectedStadiumId } = useStadium();
   const [crowdData, setCrowdData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/stadiums').then(data => {
-      setStadiums(data);
-      if (data.length > 0) { setSelectedId(data[0].id); }
+    if (!selectedStadiumId) return;
+    setLoading(true);
+    api.get(`/crowd/${selectedStadiumId}`).then(data => {
+      setCrowdData(data);
       setLoading(false);
     });
-  }, []);
-
-  useEffect(() => {
-    if (!selectedId) return;
-    api.get(`/crowd/${selectedId}`).then(setCrowdData);
     const interval = setInterval(() => {
-      api.get(`/crowd/${selectedId}`).then(setCrowdData);
+      api.get(`/crowd/${selectedStadiumId}`).then(setCrowdData);
     }, 15000);
     return () => clearInterval(interval);
-  }, [selectedId]);
+  }, [selectedStadiumId]);
 
   const alertColor = (level) => level === 'critical' ? 'hsl(0,72%,51%)' : level === 'warning' ? 'hsl(38,92%,50%)' : 'hsl(152,69%,41%)';
 
   return (
     <div className="crowd-page animate-fade-in">
       <div className="crowd-controls">
-        <select className="input" value={selectedId || ''} onChange={e => setSelectedId(Number(e.target.value))} aria-label="Select stadium" style={{maxWidth:300}}>
+        <select className="input" value={selectedStadiumId || ''} onChange={e => setSelectedStadiumId(Number(e.target.value))} aria-label="Select stadium" style={{maxWidth:300}}>
           {stadiums.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
         <span className="crowd-live-badge"><span className="status-dot"></span> Live Updates</span>

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { api } from '../services/api';
 import { useNotifications } from '../contexts/NotificationContext';
+import { useStadium } from '../contexts/StadiumContext';
 import './ChatAssistant.css';
 
 const ASSISTANTS = [
@@ -18,6 +19,7 @@ const ASSISTANTS = [
 export default function ChatAssistant() {
   const routerLocation = useLocation();
   const { addToast } = useNotifications();
+  const { selectedStadiumId } = useStadium();
 
   const [assistantType, setAssistantType] = useState('navigation');
   const [messages, setMessages] = useState([]);
@@ -54,63 +56,26 @@ export default function ChatAssistant() {
     setInput('');
     setLoading(true);
 
-    // Simulated latency for typing effect
-    setTimeout(async () => {
-      try {
-        let responseContent = '';
-        let matched = false;
-
-        // Custom rich card checks based on keywords (improving UX feedback and showcasing the specification elements)
-        const lowercaseText = textToSend.toLowerCase();
-        if (lowercaseText.includes('section 215') || lowercaseText.includes('how do i get') || lowercaseText.includes('restroom')) {
-          responseContent = `Sure! I have plotted your optimal route to Section 215. Avoid the elevator near Gate B as it has a minor wait time. Use the north corridor escalators instead.
-          [LOCATION_CARD: Gate B | North Corridor Escalator | Section 215 | Row F, Seat 12]
-          [MAP_CARD: 114]`;
-          matched = true;
-        } else if (lowercaseText.includes('medical') || lowercaseText.includes('help') || lowercaseText.includes('emergency') || lowercaseText.includes('aed')) {
-          responseContent = `⚠️ EMERGENCY WARNING PROTOCOL DEPLOYED. Medical first-aid services are active.
-          [EMERGENCY_CARD: Medical Distress Alert | MetLife Stadium Section 112 First Aid | Gate B East]`;
-          matched = true;
-        } else if (lowercaseText.includes('translate') || lowercaseText.includes('spanish') || lowercaseText.includes('french') || lowercaseText.includes('announcement')) {
-          responseContent = `I have parsed the latest PA announcement and translated it side-by-side:
-          [TRANSLATION_CARD: "Attention: Gate B is currently experiencing heavy volume. Please use Gate C for faster entry." | "Atención: La puerta B presenta gran afluencia. Use la puerta C para ingresar rápido." ]`;
-          matched = true;
-        } else if (lowercaseText.includes('departure') || lowercaseText.includes('post-match') || lowercaseText.includes('journey planner') || lowercaseText.includes('transit')) {
-          responseContent = `Here is your customized post-match travel timeline to avoid peak commuter crowds:
-          [ITINERARY_CARD: MetLife Stadium | Board Transit shuttle | Transfer Secaucus | New York Penn Station]`;
-          matched = true;
-        }
-
-        if (matched) {
-          // Add conversation history
-          setMessages(prev => [...prev, {
-            role: 'assistant',
-            content: responseContent,
-            created_at: new Date().toISOString()
-          }]);
-          setLoading(false);
-          return;
-        }
-
-        // Fetch from API
-        const response = await api.post('/chat', {
-          message: textToSend,
-          assistant_type: assistantType,
-          conversation_id: conversationId,
-        });
-        setConversationId(response.conversation_id);
-        setMessages(prev => [...prev, response.message]);
-      } catch (err) {
-        setMessages(prev => [...prev, {
-          role: 'assistant',
-          content: `⚠️ ${err.message || 'Failed to get response. Please try again.'}`,
-          created_at: new Date().toISOString(),
-        }]);
-      } finally {
-        setLoading(false);
-        inputRef.current?.focus();
-      }
-    }, 1200);
+    try {
+      // Fetch from API
+      const response = await api.post('/chat', {
+        message: textToSend,
+        assistant_type: assistantType,
+        conversation_id: conversationId,
+        stadium_id: selectedStadiumId,
+      });
+      setConversationId(response.conversation_id);
+      setMessages(prev => [...prev, response.message]);
+    } catch (err) {
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: `⚠️ ${err.message || 'Failed to get response. Please try again.'}`,
+        created_at: new Date().toISOString(),
+      }]);
+    } finally {
+      setLoading(false);
+      inputRef.current?.focus();
+    }
   };
 
   const handleKeyDown = (e) => {

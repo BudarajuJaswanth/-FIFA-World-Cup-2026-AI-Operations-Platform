@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
+import { useStadium } from '../contexts/StadiumContext';
 import Logo from './Logo';
 import './Header.css';
 
@@ -27,6 +28,7 @@ export default function Header() {
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const { user, setRole, logout } = useAuth();
+  const { stadiums, selectedStadiumId, setSelectedStadiumId } = useStadium();
 
   const isOps = user?.role === 'organizer';
   const title = isOps ? (OPS_TITLES[pathname] || 'Operations Platform') : (FAN_TITLES[pathname] || 'Fan Companion');
@@ -55,6 +57,28 @@ export default function Header() {
             <span className="xp-text">Level 4 Fan (2,450 XP)</span>
           </div>
         )}
+
+        {/* Stadium Selector Dropdown */}
+        <div className="stadium-selector-container">
+          <label htmlFor="header-stadium-select" className="sr-only">Select Venue</label>
+          <select
+            id="header-stadium-select"
+            className="stadium-select"
+            value={selectedStadiumId || ''}
+            onChange={(e) => setSelectedStadiumId(Number(e.target.value))}
+            aria-label="Select active host venue"
+          >
+            {stadiums.length === 0 ? (
+              <option value="">Loading venues...</option>
+            ) : (
+              stadiums.map((s) => (
+                <option key={s.id} value={s.id}>
+                  🏟️ {s.name}
+                </option>
+              ))
+            )}
+          </select>
+        </div>
 
         {/* Role Toggle Switch */}
         <div className="role-switch-container">

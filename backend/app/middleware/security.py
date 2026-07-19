@@ -6,7 +6,6 @@ Input sanitization, prompt-injection detection, and XSS prevention.
 import re
 import logging
 import bleach
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 

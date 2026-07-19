@@ -4,7 +4,7 @@ All AI providers must implement this contract.
 """
 
 from abc import ABC, abstractmethod
-from typing import List, Dict, Optional
+from typing import List, Dict
 
 
 class AIProvider(ABC):

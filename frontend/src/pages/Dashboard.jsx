@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import { useStadium } from '../contexts/StadiumContext';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import './Dashboard.css';
 
@@ -9,6 +10,7 @@ const CHART_COLORS = ['hsl(142,72%,29%)', 'hsl(43,96%,56%)', 'hsl(217,91%,60%)',
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { selectedStadium } = useStadium();
   const navigate = useNavigate();
   const isOps = user?.role === 'organizer';
 
@@ -77,7 +79,7 @@ export default function Dashboard() {
         <div className="welcome-banner">
           <span className="welcome-badge">⭐ PREMIUM FAN PLATINUM</span>
           <h2>Hello, {user?.name || 'World Cup Fan'}!</h2>
-          <p>Your match day itinerary is active. MetLife Stadium is online and ready for kick-off.</p>
+          <p>Your match day itinerary is active. {selectedStadium?.name || 'MetLife Stadium'} is online and ready for kick-off.</p>
         </div>
 
         {/* Fan Interactive Widgets Grid */}

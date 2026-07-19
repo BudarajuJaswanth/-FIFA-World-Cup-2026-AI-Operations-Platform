@@ -1,5 +1,4 @@
 import pytest
-import httpx
 from unittest.mock import AsyncMock, MagicMock, patch
 from datetime import datetime, timezone, timedelta
 from sqlalchemy import select
@@ -14,9 +13,6 @@ from app.schemas.chat import ChatRequest
 from app.models.user import User
 from app.models.stadium import Stadium
 from app.models.event import Event
-from app.models.incident import Incident
-from app.models.notification import Notification
-from app.models.conversation import Conversation, Message
 
 # Services
 from app.services import (

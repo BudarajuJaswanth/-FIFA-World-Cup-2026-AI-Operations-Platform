@@ -9,7 +9,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.connection import get_db
 from app.schemas.notification import NotificationCreate, NotificationResponse
 from app.services.notification_service import get_notifications, create_notification, mark_as_read
-from app.middleware.auth_middleware import get_current_user_optional
 
 router = APIRouter(prefix="/api/notifications", tags=["Notifications"])
 

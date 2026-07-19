@@ -18,7 +18,7 @@ async def get_notifications(
     limit: int = 50,
 ) -> List[NotificationResponse]:
     """Retrieve notifications, optionally filtered by role and stadium."""
-    query = select(Notification).where(Notification.is_active == True)
+    query = select(Notification).where(Notification.is_active)
     if role:
         query = query.where(
             (Notification.target_role == role) | (Notification.target_role.is_(None))

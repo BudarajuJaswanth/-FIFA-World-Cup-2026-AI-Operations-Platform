@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
-import { api } from '../services/api';
+import { useState } from 'react';
+import { useStadium } from '../contexts/StadiumContext';
 import './VolunteerWorkspace.css';
 
 export default function VolunteerWorkspace() {
-  const [stadiums, setStadiums] = useState([]);
-  const [selectedStadiumId, setSelectedStadiumId] = useState(null);
+  const { stadiums, selectedStadiumId, setSelectedStadiumId } = useStadium();
   const [checkedIn, setCheckedIn] = useState(false);
   const [checkInTime, setCheckInTime] = useState(null);
   const [tasks, setTasks] = useState([
@@ -18,15 +17,6 @@ export default function VolunteerWorkspace() {
     { id: 2, sender: 'HQ Operations', time: '1 hour ago', message: 'All shift handovers must be completed in the workspace lounge. Keep up the great work!' },
   ]);
   const [newReport, setNewReport] = useState('');
-
-  useEffect(() => {
-    api.get('/stadiums')
-      .then(data => {
-        setStadiums(data);
-        if (data.length > 0) setSelectedStadiumId(data[0].id);
-      })
-      .catch(err => console.error(err));
-  }, []);
 
   const handleCheckIn = () => {
     if (!checkedIn) {

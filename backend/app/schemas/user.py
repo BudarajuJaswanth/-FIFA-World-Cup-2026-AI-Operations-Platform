@@ -2,7 +2,7 @@
 Pydantic schemas for User and Authentication DTOs.
 """
 
-from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, Any
 from datetime import datetime
 

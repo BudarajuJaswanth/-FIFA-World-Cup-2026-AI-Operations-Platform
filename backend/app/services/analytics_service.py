@@ -4,7 +4,6 @@ Aggregated metrics, trend analysis, and KPI computation.
 """
 
 import random
-from typing import List
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 

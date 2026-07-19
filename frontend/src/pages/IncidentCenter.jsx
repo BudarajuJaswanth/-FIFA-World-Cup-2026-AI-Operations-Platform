@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import { useStadium } from '../contexts/StadiumContext';
 import './IncidentCenter.css';
 
 export default function IncidentCenter() {
   const [incidents, setIncidents] = useState([]);
-  const [stadiums, setStadiums] = useState([]);
-  const [selectedStadiumId, setSelectedStadiumId] = useState(null);
+  const { stadiums, selectedStadiumId, setSelectedStadiumId } = useStadium();
   const [filterStatus, setFilterStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const [showReportModal, setShowReportModal] = useState(false);
@@ -41,13 +41,12 @@ export default function IncidentCenter() {
   };
 
   useEffect(() => {
-    api.get('/stadiums').then(data => {
-      setStadiums(data);
-      if (data.length > 0) {
-        setReportForm(prev => ({ ...prev, stadium_id: data[0].id }));
-      }
-    });
-  }, []);
+    if (selectedStadiumId) {
+      setReportForm(prev => ({ ...prev, stadium_id: selectedStadiumId }));
+    } else if (stadiums.length > 0) {
+      setReportForm(prev => ({ ...prev, stadium_id: stadiums[0].id }));
+    }
+  }, [stadiums, selectedStadiumId]);
 
   useEffect(() => {
     loadIncidents();
